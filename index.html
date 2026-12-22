@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head> 
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiteVerse | Smart Canteen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+    <nav class="navbar">
+
+        <a href="#home" class="logo">
+    <i class="fa-solid fa-utensils logo-icon"></i>
+
+    <span class="logo-text">
+        BITE<span class="logo-highlight">VERSE</span>
+        <small>YOUR CAMPUS FOOD UNIVERSE</small>
+    </span>
+</a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Our Menu</a></li>
+            <li><a href="#variables">Variables</a></li>
+            <li><a href="#functions">Functions</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#cart">My Cart</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+<!-- Home Section -->
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <p class="hero-tag">A Universe of Delicious Bites.</p>
+
+        <h1>
+            Good Food.<br>
+            Great Campus <span>Moments.</span>
+        </h1>
+
+        <p class="hero-description">
+            Your favourite campus meals are just a click away.
+            Explore delicious food and order with ease!
+        </p>
+
+        <a href="#menu" class="primary-btn">
+            Explore Our Menu →
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Food Menu Section -->
+<section id="menu" class="menu-section">
+
+    <div class="section-heading">
+        <p>FRESH AND DELICIOUS</p>
+        <h2>Explore Our Menu</h2>
+        <span>Find something delicious for your next meal.</span>
+    </div>
+
+    <input type="text" id="searchInput"
+           placeholder="Search your favourite food...">
+
+    <div id="foodContainer" class="food-container">
+        <!-- Food cards will be added using JavaScript -->
+    </div>
+
+</section>
+
+<!-- Variables and Scope Section -->
+<section id="variables" class="lab-section">
+    <div class="section-heading">
+        <p>JAVASCRIPT MODULE 01</p>
+        <h2>Variables & Scope</h2>
+        <span>Explore how JavaScript stores and manages data.</span>
+    </div>
+
+    <button id="scopeBtn" class="primary-btn">
+        Explore Variable Scope
+    </button>
+
+    <div id="scopeOutput" class="output-box">
+        Your results will appear here.
+    </div>
+</section>
+
+<!-- Functions Section -->
+<section id="functions" class="lab-section">
+    <div class="section-heading">
+        <p>JAVASCRIPT MODULE 02</p>
+        <h2>JavaScript Functions</h2>
+        <span>Discover different ways to create and use functions.</span>
+    </div>
+
+    <div class="button-group">
+        <button id="declarationBtn">Function Declaration</button>
+        <button id="expressionBtn">Function Expression</button>
+        <button id="arrowBtn">Arrow Function</button>
+        <button id="anonymousBtn">Anonymous Function</button>
+        <button id="iifeBtn">IIFE</button>
+    </div>
+
+    <div id="functionOutput" class="output-box">
+        Click a button to explore functions.
+    </div>
+</section>
+
+<section id="events" class="lab-section">
+
+    <div class="section-heading">
+        <p>JAVASCRIPT MODULE 03</p>
+        <h2>JavaScript Events</h2>
+        <span>See how websites respond to user actions.</span>
+    </div>
+
+    <!-- Mouse Event Testing -->
+    <div class="event-card">
+        <h3>Mouse Events</h3>
+        <p>Click, double-click, or move your mouse over the button.</p>
+
+        <button id="mouseTestBtn">Test Mouse Events</button>
+    </div>
+
+    <!-- Keyboard Event Testing -->
+    <div class="event-card">
+        <h3>Keyboard Events</h3>
+        <p>Type something in the input field.</p>
+
+        <input
+            type="text"
+            id="eventInput"
+            placeholder="Type something here..."
+        >
+    </div>
+
+    <!-- Form Event Testing -->
+    <div class="event-card">
+        <h3>Form Events</h3>
+        <p>Enter your name and submit the form.</p>
+
+        <form id="eventForm">
+            <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your name"
+                required
+            >
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Event Output -->
+    <div id="eventOutput" class="output-box">
+        Event results will appear here.
+    </div>
+
+</section>
+
+<!-- MODULE 04: JAVASCRIPT EVENT TRIGGERS -->
+
+<section id="triggers" class="lab-section">
+
+    <div class="section-heading">
+        <p>JAVASCRIPT MODULE 04</p>
+        <h2>JavaScript Event Triggers</h2>
+        <span>Explore different ways to trigger JavaScript events.</span>
+    </div>
+
+    <div class="event-card">
+        <h3>1. Inline Event Handling</h3>
+        <p>Call a JavaScript function directly from HTML.</p>
+        <button onclick="inlineMessage()">Inline Click</button>
+    </div>
+
+    <div class="event-card">
+        <h3>2. Onclick Property</h3>
+        <p>Handle a click using the onclick property.</p>
+        <button id="onclickBtn">Onclick Property</button>
+    </div>
+
+    <div class="event-card">
+        <h3>3. Add Event Listener</h3>
+        <p>Attach an event listener to a button.</p>
+        <button id="listenerBtn">Add Event Listener</button>
+    </div>
+
+    <div class="event-card">
+        <h3>4. Remove Event Listener</h3>
+        <p>Remove an event listener from a button.</p>
+        <button id="removeBtn">Remove Listener</button>
+    </div>
+
+    <div class="event-card">
+        <h3>5. Programmatic Click</h3>
+        <p>Trigger another button automatically using JavaScript.</p>
+        <button id="programBtn">Trigger Another Button</button>
+        <button id="targetBtn">Target Button</button>
+    </div>
+
+    <div class="event-card">
+        <h3>6. Custom Event</h3>
+        <p>Create and trigger your own custom event.</p>
+        <button id="customBtn">Trigger Custom Event</button>
+    </div>
+
+    <div id="triggerOutput" class="output-box">
+        Trigger results will appear here.
+    </div>
+
+</section>
+
+<!-- MODULE 05: JAVASCRIPT POPUP BOXES -->
+
+<section id="popups" class="lab-section">
+
+    <div class="section-heading">
+        <p>JAVASCRIPT MODULE 05</p>
+        <h2>JavaScript Popup Boxes</h2>
+        <span>Interact with users using JavaScript popup methods.</span>
+    </div>
+
+    <div class="event-card">
+        <h3>1. Alert Box</h3>
+        <p>Display a welcome message to the customer.</p>
+        <button id="alertBtn">Show Alert</button>
+    </div>
+
+    <div class="event-card">
+        <h3>2. Confirm Box</h3>
+        <p>Confirm whether the customer wants to place an order.</p>
+        <button id="confirmBtn">Confirm Order</button>
+    </div>
+
+    <div class="event-card">
+        <h3>3. Prompt Box</h3>
+        <p>Enter your name to receive a personalized greeting.</p>
+        <button id="promptBtn">Enter Your Name</button>
+    </div>
+
+    <div id="popupOutput" class="output-box">
+        Popup results will appear here.
+    </div>
+
+</section>
+
+
+<!-- ================================= -->
+<!-- MODULE 06: FOOD MENU -->
+<!-- ================================= -->
+
+<section id="menu" class="lab-section">
+
+    <div class="section-heading">
+        <p>JAVASCRIPT MODULE 06</p>
+        <h2>Explore Our Food Menu</h2>
+        <span>Fresh food, delicious moments at BiteVerse!</span>
+    </div>
+    <div class="menu-controls">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search your favourite food..."
+        >
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Veg">Vegetarian</option>
+            <option value="Non-Veg">Non-Vegetarian</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Drinks">Drinks</option>
+        </select>
+
+    </div>
+
+    <!-- Food Products Will Appear Here -->
+    <div id="foodContainer" class="food-container"></div>
+
+</section>
+
+
+<section id="cart" class="lab-section">
+
+    <div class="section-heading">
+        <p>YOUR ORDER</p>
+        <h2>Shopping Cart</h2>
+        <span>Review your selected food items.</span>
+    </div>
+
+    <div class="cart-container">
+
+        <!-- Cart Items -->
+        <div id="cartItems" class="cart-items">
+
+            <p class="empty-cart">
+                Your cart is empty. Add some delicious food!
+            </p>
+
+        </div>
+
+        <!-- Bill Summary -->
+        <div class="bill-summary">
+
+            <h3>Order Summary</h3>
+
+            <div class="bill-row">
+                <span>Subtotal</span>
+                <span id="subtotal">₹0.00</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Discount</span>
+                <span id="discount">₹0.00</span>
+            </div>
+
+            <div class="bill-row">
+                <span>GST (5%)</span>
+                <span id="gst">₹0.00</span>
+            </div>
+
+            <div class="bill-row total-row">
+                <span>Grand Total</span>
+                <span id="grandTotal">₹0.00</span>
+            </div>
+
+            <button id="checkoutBtn" class="checkout-btn">
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+    <h2>CAMPUS BITES</h2>
+    <p>Smart Canteen | Fresh Food. Quick Bites. Happy Campus.</p>
+    <p>© 2026 Campus Bites. All Rights Reserved.</p>
+</footer>
+
+
+</body>
+</html>
