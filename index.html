@@ -13,6 +13,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 <script src="script.js" defer></script>
 </head>
 <body>
+
+<div class="announcement-bar">
+    Freshly Prepared | Student Friendly Prices | Quick Service
+</div>
 <header class="header">
     <nav class="navbar">
 
@@ -25,19 +29,19 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     </span>
 </a>
 
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#menu">Our Menu</a></li>
-            <li><a href="#variables">Variables</a></li>
-            <li><a href="#functions">Functions</a></li>
-            <li><a href="#events">Events</a></li>
-            <li><a href="#cart">My Cart</a></li>
-        </ul>
+       <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+
+<a href="#variables"><i class="fa-solid fa-code"></i> Variables</a>
+
+<a href="#functions"><i class="fa-solid fa-gears"></i> Functions</a>
+
+<a href="#events"><i class="fa-solid fa-bolt"></i> Events</a>
+<a href="#menu"><i class="fa-solid fa-utensils"></i> Our Menu</a>
+<a href="#cart"><i class="fa-solid fa-cart-shopping"></i> My Cart</a>
 
     </nav>
 </header>
-
-<!-- Home Section -->
+<!-- HOME / HERO SECTION -->
 <section id="home" class="hero">
 
     <div class="hero-content">
@@ -58,24 +62,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
             Explore Our Menu →
         </a>
 
-    </div>
-
-</section>
-
-<!-- Food Menu Section -->
-<section id="menu" class="menu-section">
-
-    <div class="section-heading">
-        <p>FRESH AND DELICIOUS</p>
-        <h2>Explore Our Menu</h2>
-        <span>Find something delicious for your next meal.</span>
-    </div>
-
-    <input type="text" id="searchInput"
-           placeholder="Search your favourite food...">
-
-    <div id="foodContainer" class="food-container">
-        <!-- Food cards will be added using JavaScript -->
     </div>
 
 </section>
@@ -349,11 +335,24 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 
 <footer class="footer">
-    <h2>CAMPUS BITES</h2>
-    <p>Smart Canteen | Fresh Food. Quick Bites. Happy Campus.</p>
-    <p>© 2026 Campus Bites. All Rights Reserved.</p>
+    <h2>BITEVERSE</h2>
+    <p>YOUR CAMPUS FOOD UNIVERSE</p>
+    <p>Fresh Food. Quick Bites. Happy Campus.</p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#variables">JavaScript Lab</a>
+        <a href="#cart">My Cart</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 BiteVerse. All Rights Reserved.
+    </p>
 </footer>
 
-
+<button id="backToTop" class="back-to-top" title="Back to top">
+    ↑
+</button>
 </body>
 </html>
