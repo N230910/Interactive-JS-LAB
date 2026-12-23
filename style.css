@@ -1328,3 +1328,140 @@ body {
 .navbar > a:not(.logo):hover i {
     color: #FFFFFF !important;
 }
+
+/* MODULE 01 & 02 OUTPUT DESIGN */
+
+.output-box {
+    background: #FFFDF7;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    border: 1px solid #E9B96E;
+    text-align: left;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.output-box h3 {
+    color: #183B32;
+    margin-bottom: 12px;
+}
+
+.output-box h4 {
+    color: #183B32;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.output-box p {
+    color: #26352F;
+    line-height: 1.7;
+}
+
+.output-box pre {
+    background: #183B32;
+    color: #E9B96E;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.output-box code {
+    font-family: Consolas, monospace;
+}
+
+.button-group button {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button-group button:hover {
+    background: #E9B96E;
+    color: #183B32;
+    transform: translateY(-2px);
+}
+
+/* ======================================
+   MODULE 04 & 05: EVENT CARDS
+====================================== */
+
+#triggers .event-card,
+#popups .event-card {
+    background: #FFFDF7;
+    border: 1px solid #E7DFD0;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(24, 59, 50, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#triggers .event-card:hover,
+#popups .event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(24, 59, 50, 0.12);
+}
+
+#triggers .event-card h3,
+#popups .event-card h3 {
+    color: #183B32;
+    margin-bottom: 10px;
+}
+
+#triggers .event-card p,
+#popups .event-card p {
+    color: #765F4D;
+    margin-bottom: 15px;
+}
+
+
+/* Buttons */
+
+#triggers .event-card button,
+#popups .event-card button {
+    background: #183B32;
+    color: #FFFDF7;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: 5px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#triggers .event-card button:hover,
+#popups .event-card button:hover {
+    background: #A87942;
+    transform: translateY(-2px);
+}
+
+
+/* Output Boxes */
+
+#triggerOutput,
+#popupOutput {
+    background: #183B32;
+    color: #FFFDF7;
+    border: 1px solid #E9B96E;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 25px;
+    min-height: 65px;
+    white-space: pre-line;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+
+/* Section spacing */
+
+#triggers,
+#popups {
+    padding-top: 60px;
+    padding-bottom: 60px;
+}

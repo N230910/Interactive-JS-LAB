@@ -1,228 +1,259 @@
-
-/* ==========================================
-   BITEVERSE - SMART CAMPUS CANTEEN
-   COMPLETE JAVASCRIPT
-========================================== */
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    // ======================================
+    
+    // ==========================================
     // MODULE 01: VARIABLES AND SCOPE
-    // ======================================
+    // ==========================================
 
-    var canteenName = "BiteVerse";
-    let foodName = "Veg Fried Rice";
-    const foodPrice = 80;
-    let quantity = 2;
+    const variableExamples = {
 
-    let totalPrice = foodPrice * quantity;
+        var: {
+            title: "var Keyword",
+            description: "var allows declaration, reassignment and redeclaration within the same function scope.",
+            code: `var food = "Dosa";
 
-    console.log("Canteen Name:", canteenName);
-    console.log("Food Name:", foodName);
-    console.log("Food Price:", foodPrice);
-    console.log("Total Price:", totalPrice);
+var food = "Biryani";
 
-    // Global Scope
-    let canteen = "BiteVerse";
+console.log(food);`,
+            output: "Biryani"
+        },
 
-    // Function Scope
-    function showFood() {
-        let item = "Chicken Biryani";
-        console.log("Function Scope:", item);
-        return item;
+        let: {
+            title: "let Keyword",
+            description: "let allows reassignment but does not allow redeclaration in the same scope.",
+            code: `let price = 60;
+
+price = 150;
+
+console.log(price);`,
+            output: "150"
+        },
+
+        const: {
+            title: "const Keyword",
+            description: "const declares a variable that cannot be reassigned after initialization.",
+            code: `const canteenName = "BiteVerse";
+
+console.log(canteenName);`,
+            output: "BiteVerse"
+        },
+
+        scope: {
+            title: "Variable Scope",
+            description: "JavaScript has global, function, block and lexical scope. Scope determines where variables can be accessed.",
+            code: `let canteen = "BiteVerse";
+
+function showFood() {
+
+    let food = "Chicken Biryani";
+
+    if (true) {
+        let price = 150;
+        console.log(price);
     }
 
-    // Block Scope
-    function showBlockScope() {
-        if (true) {
-            let price = 150;
-            const food = "Chicken Biryani";
+    console.log(food);
+}
 
-            console.log("Block Scope:", price, food);
+showFood();
 
-            return {
-                price: price,
-                food: food
-            };
+console.log(canteen);`,
+            output: `150
+Chicken Biryani
+BiteVerse`
+        },
+
+        reassign: {
+            title: "Variable Reassignment",
+            description: "Reassignment means changing the value of an already declared variable.",
+            code: `let quantity = 2;
+
+console.log(quantity);
+
+quantity = 5;
+
+console.log(quantity);`,
+            output: `2
+5`
         }
+    };
+
+
+    function showVariable(type) {
+
+        const example = variableExamples[type];
+
+        if (!example) return;
+
+        document.getElementById("variableTitle").textContent = example.title;
+
+        document.getElementById("variableDescription").textContent = example.description;
+
+        document.getElementById("variableCode").textContent = example.code;
+
+        document.getElementById("variableOutput").textContent = example.output;
     }
 
-    // Lexical Scope
-    function outerFunction() {
-        let college = "RGUKT";
 
-        function innerFunction() {
-            return college;
-        }
+    // Module 01 button events
 
-        return innerFunction();
-    }
+    document.getElementById("varBtn").addEventListener("click", function () {
+        showVariable("var");
+    });
 
-    // Variable Scope Button
-    const scopeBtn = document.getElementById("scopeBtn");
-    const scopeOutput = document.getElementById("scopeOutput");
+    document.getElementById("letBtn").addEventListener("click", function () {
+        showVariable("let");
+    });
 
-    if (scopeBtn && scopeOutput) {
-        scopeBtn.addEventListener("click", function () {
+    document.getElementById("constBtn").addEventListener("click", function () {
+        showVariable("const");
+    });
 
-            let functionItem = showFood();
-            let blockResult = showBlockScope();
-            let lexicalResult = outerFunction();
+    document.getElementById("scopeBtn").addEventListener("click", function () {
+        showVariable("scope");
+    });
 
-            scopeOutput.innerHTML = `
-                <h3>Variable Scope Results</h3>
+    document.getElementById("reassignBtn").addEventListener("click", function () {
+        showVariable("reassign");
+    });
 
-                <p><strong>1. Global Scope:</strong>
-                ${canteen}</p>
 
-                <p><strong>2. Function Scope:</strong>
-                ${functionItem}</p>
-
-                <p><strong>3. Block Scope:</strong>
-                ${blockResult.food} - ₹${blockResult.price}</p>
-
-                <p><strong>4. Lexical Scope:</strong>
-                ${lexicalResult}</p>
-
-                <p><strong>5. Food Price:</strong>
-                ₹${foodPrice}</p>
-
-                <p><strong>6. Quantity:</strong>
-                ${quantity}</p>
-
-                <p><strong>7. Total Price:</strong>
-                ₹${totalPrice}</p>
-
-                <h4>Variable Scope Demonstration Completed!</h4>
-            `;
-        });
-    }
-
-    // var, let and const examples
-    var sampleFood = "Dosa";
-    sampleFood = "Biryani";
-
-    let samplePrice = 60;
-    samplePrice = 150;
-
-    const brandName = "BiteVerse";
-
-    console.log("Food:", sampleFood);
-    console.log("Price:", samplePrice);
-    console.log("Brand:", brandName);
-
-    var sampleItem = "Dosa";
-    var sampleItem = "Idli";
-
-    console.log("Redeclared var:", sampleItem);
-
-    let snack = "Sandwich";
-    // let snack = "Burger"; // Not allowed
-
-    // ======================================
+    // ==========================================
     // MODULE 02: JAVASCRIPT FUNCTIONS
-    // ======================================
+    // ==========================================
 
-    // Function Declaration
-    function welcomeMessage() {
-        return "Welcome to BiteVerse!";
-    }
+    const functionExamples = {
 
-    // Function Expression
-    const calculateBill = function (price, quantity) {
-        return price * quantity;
-    };
+        declaration: {
+            title: "Function Declaration",
+            description: "A named function created using the function keyword.",
+            code: `function welcomeMessage() {
 
-    // Arrow Function
-    const calculateGST = (amount) => {
-        return amount * 0.05;
-    };
+    return "Welcome to BiteVerse!";
 
-    // Anonymous Function
-    setTimeout(function () {
-        console.log("Your BiteVerse order is being prepared!");
-    }, 2000);
+}
 
-    // IIFE
-    (function () {
-        console.log("Welcome to BiteVerse!");
-        console.log("Our food menu is ready!");
-    })();
+console.log(welcomeMessage());`,
+            output: "Welcome to BiteVerse!"
+        },
 
-    // Function Buttons
-    const functionOutput =
-        document.getElementById("functionOutput");
+        expression: {
+            title: "Function Expression",
+            description: "A function stored inside a variable. It can accept parameters and return a result.",
+            code: `const calculateBill = function(price, quantity) {
 
-    function showFunctionResult(message) {
-        if (functionOutput) {
-            functionOutput.innerHTML = message;
+    return price * quantity;
+
+};
+
+console.log(calculateBill(80, 2));`,
+            output: "160"
+        },
+
+        arrow: {
+            title: "Arrow Function",
+            description: "An arrow function uses a shorter syntax. This example calculates 5% GST.",
+            code: `const calculateGST = (amount) => {
+
+    return amount * 0.05;
+
+};
+
+console.log(calculateGST(200));`,
+            output: "10"
+        },
+
+        anonymous: {
+            title: "Anonymous Function",
+            description: "An anonymous function has no function name. Here it is used as a callback in setTimeout.",
+            code: `setTimeout(function() {
+
+    console.log("Your order is being prepared!");
+
+}, 2000);`,
+            output: "Your order is being prepared! (after 2 seconds)"
+        },
+
+        iife: {
+            title: "IIFE",
+            description: "IIFE means Immediately Invoked Function Expression. It runs immediately after creation.",
+            code: `(function() {
+
+    console.log("Welcome to BiteVerse!");
+
+    console.log("Our food menu is ready!");
+
+})();`,
+            output: `Welcome to BiteVerse!
+Our food menu is ready!`
+        },
+
+        callback: {
+            title: "Callback Function",
+            description: "A callback is a function passed as an argument to another function.",
+            code: `function greet(name, callback) {
+
+    callback(name);
+
+}
+
+greet("Student", function(name) {
+
+    console.log("Welcome " + name);
+
+});`,
+            output: "Welcome Student"
         }
+    };
+
+
+    function showFunction(type) {
+
+        const example = functionExamples[type];
+
+        if (!example) return;
+
+        document.getElementById("functionTitle").textContent = example.title;
+
+        document.getElementById("functionDescription").textContent = example.description;
+
+        document.getElementById("functionCode").textContent = example.code;
+
+        document.getElementById("functionOutput").textContent = example.output;
     }
 
-    const declarationBtn =
-        document.getElementById("declarationBtn");
 
-    if (declarationBtn) {
-        declarationBtn.addEventListener("click", function () {
-            showFunctionResult(welcomeMessage());
-        });
-    }
+    // Module 02 button events
 
-    const expressionBtn =
-        document.getElementById("expressionBtn");
+    document.getElementById("declarationBtn").addEventListener("click", function () {
+        showFunction("declaration");
+    });
 
-    if (expressionBtn) {
-        expressionBtn.addEventListener("click", function () {
-            let result = calculateBill(80, 2);
+    document.getElementById("expressionBtn").addEventListener("click", function () {
+        showFunction("expression");
+    });
 
-            showFunctionResult(
-                "Function Expression: Total Bill = ₹" + result
-            );
-        });
-    }
+    document.getElementById("arrowBtn").addEventListener("click", function () {
+        showFunction("arrow");
+    });
 
-    const arrowBtn =
-        document.getElementById("arrowBtn");
+    document.getElementById("anonymousBtn").addEventListener("click", function () {
+        showFunction("anonymous");
+    });
 
-    if (arrowBtn) {
-        arrowBtn.addEventListener("click", function () {
-            let gst = calculateGST(200);
+    document.getElementById("iifeBtn").addEventListener("click", function () {
+        showFunction("iife");
+    });
 
-            showFunctionResult(
-                "Arrow Function: GST = ₹" + gst.toFixed(2)
-            );
-        });
-    }
+    document.getElementById("callbackBtn").addEventListener("click", function () {
+        showFunction("callback");
+    });
 
-    const anonymousBtn =
-        document.getElementById("anonymousBtn");
 
-    if (anonymousBtn) {
-        anonymousBtn.addEventListener("click", function () {
-            showFunctionResult(
-                "Anonymous Function: Button clicked successfully!"
-            );
-        });
-    }
+    console.log("BiteVerse Module 01 and Module 02 loaded successfully!");
 
-    const iifeBtn =
-        document.getElementById("iifeBtn");
 
-    if (iifeBtn) {
-        iifeBtn.addEventListener("click", function () {
-
-            (function () {
-                showFunctionResult(
-                    "IIFE: Welcome to BiteVerse! Food menu is ready."
-                );
-            })();
-
-        });
-    }
-
-    // ======================================
     // MODULE 03: JAVASCRIPT EVENTS
-    // ======================================
 
     const mouseButton =
         document.getElementById("mouseTestBtn");
@@ -328,193 +359,283 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // ======================================
-    // MODULE 04: EVENT TRIGGERS
-    // ======================================
+// ======================================
+// MODULE 04: EVENT TRIGGERS
+// ======================================
 
-    const triggerOutput =
-        document.getElementById("triggerOutput");
+const triggerOutput =
+    document.getElementById("triggerOutput");
 
-    function showTriggerMessage(message) {
-        if (triggerOutput) {
-            triggerOutput.innerText = message;
-        }
+// Display event messages
+function showTriggerMessage(message) {
+    if (triggerOutput) {
+        triggerOutput.innerText += "\n" + message;
     }
+}
 
-    // Inline Event
-    window.inlineMessage = function () {
+// Initial message
+if (triggerOutput) {
+    triggerOutput.innerText =
+        "Ready! Click any button to test events.";
+}
+
+
+// 1. INLINE EVENT HANDLING
+
+window.inlineMessage = function () {
+    showTriggerMessage(
+        "1. Inline event triggered successfully!"
+    );
+};
+
+
+// 2. ONCLICK PROPERTY
+
+const onclickBtn =
+    document.getElementById("onclickBtn");
+
+if (onclickBtn) {
+    onclickBtn.onclick = function () {
         showTriggerMessage(
-            "Inline event triggered successfully!"
+            "2. Onclick property triggered successfully!"
         );
     };
+}
 
-    // Onclick Property
-    const onclickBtn =
-        document.getElementById("onclickBtn");
 
-    if (onclickBtn) {
-        onclickBtn.onclick = function () {
-            showTriggerMessage(
-                "Onclick property triggered successfully!"
-            );
-        };
-    }
+// 3. ADD EVENT LISTENER
 
-    // Add Event Listener
-    const listenerBtn =
-        document.getElementById("listenerBtn");
+const listenerBtn =
+    document.getElementById("listenerBtn");
 
-    function listenerMessage() {
+if (listenerBtn) {
+    listenerBtn.addEventListener("click", function () {
         showTriggerMessage(
-            "AddEventListener triggered successfully!"
+            "3. AddEventListener triggered successfully!"
         );
-    }
-
-    if (listenerBtn) {
-        listenerBtn.addEventListener("click", listenerMessage);
-    }
-
-    // Remove Event Listener
-    const removeBtn =
-        document.getElementById("removeBtn");
-
-    function removeMessage() {
-        showTriggerMessage(
-            "Click event listener triggered!"
-        );
-    }
-
-    if (removeBtn) {
-
-        removeBtn.addEventListener("click", removeMessage);
-
-        removeBtn.addEventListener("dblclick", function () {
-
-            removeBtn.removeEventListener(
-                "click",
-                removeMessage
-            );
-
-            showTriggerMessage(
-                "Click event listener removed successfully!"
-            );
-        });
-    }
-
-    // Programmatic Click
-    const programBtn =
-        document.getElementById("programBtn");
-
-    const targetBtn =
-        document.getElementById("targetBtn");
-
-    if (targetBtn) {
-        targetBtn.addEventListener("click", function () {
-            showTriggerMessage(
-                "Target button was clicked programmatically!"
-            );
-        });
-    }
-
-    if (programBtn && targetBtn) {
-        programBtn.addEventListener("click", function () {
-            targetBtn.click();
-        });
-    }
-
-    // Custom Event
-    const customBtn =
-        document.getElementById("customBtn");
-
-    if (customBtn) {
-
-        customBtn.addEventListener("click", function () {
-
-            const foodEvent = new CustomEvent("foodReady", {
-                detail: {
-                    message: "Your BiteVerse food order is ready!"
-                }
-            });
-
-            document.dispatchEvent(foodEvent);
-        });
-    }
-
-    document.addEventListener("foodReady", function (event) {
-        showTriggerMessage(event.detail.message);
     });
+}
 
-    // ======================================
-    // MODULE 05: JAVASCRIPT POPUP BOXES
-    // ======================================
 
-    const popupOutput =
-        document.getElementById("popupOutput");
+// 4. REMOVE EVENT LISTENER
 
-    function showPopupMessage(message) {
-        if (popupOutput) {
-            popupOutput.innerText = message;
-        }
+const removeTargetBtn =
+    document.getElementById("removeTargetBtn");
+
+const removeBtn =
+    document.getElementById("removeBtn");
+
+function removeMessage() {
+    showTriggerMessage(
+        "4. Click event listener is active!"
+    );
+}
+
+if (removeTargetBtn) {
+    removeTargetBtn.addEventListener(
+        "click",
+        removeMessage
+    );
+}
+
+if (removeBtn && removeTargetBtn) {
+    removeBtn.addEventListener("click", function () {
+
+        removeTargetBtn.removeEventListener(
+            "click",
+            removeMessage
+        );
+
+        showTriggerMessage(
+            "4. Click event listener removed successfully!"
+        );
+    });
+}
+
+
+// 5. PROGRAMMATIC CLICK
+
+const programBtn =
+    document.getElementById("programBtn");
+
+const targetBtn =
+    document.getElementById("targetBtn");
+
+if (targetBtn) {
+    targetBtn.addEventListener("click", function () {
+        showTriggerMessage(
+            "5. Target button was clicked!"
+        );
+    });
+}
+
+if (programBtn && targetBtn) {
+    programBtn.addEventListener("click", function () {
+
+        targetBtn.click();
+
+        showTriggerMessage(
+            "5. JavaScript triggered the target button using click()!"
+        );
+    });
+}
+
+
+// 6. DISPATCH EVENT
+
+const dispatchBtn =
+    document.getElementById("dispatchBtn");
+
+document.addEventListener("foodItemAdded", function () {
+    showTriggerMessage(
+        "6. dispatchEvent(): Event dispatched successfully!"
+    );
+});
+
+if (dispatchBtn) {
+    dispatchBtn.addEventListener("click", function () {
+
+        const foodEvent = new Event("foodItemAdded");
+
+        document.dispatchEvent(foodEvent);
+    });
+}
+
+
+// 7. CUSTOM EVENT
+
+const customBtn =
+    document.getElementById("customBtn");
+
+document.addEventListener("foodReady", function (event) {
+
+    showTriggerMessage(
+        "7. CustomEvent: " + event.detail.message
+    );
+
+});
+
+if (customBtn) {
+    customBtn.addEventListener("click", function () {
+
+        const foodEvent = new CustomEvent("foodReady", {
+
+            detail: {
+                message: "Your BiteVerse food order is ready!"
+            }
+
+        });
+
+        document.dispatchEvent(foodEvent);
+    });
+}
+
+
+
+// ======================================
+// MODULE 05: JAVASCRIPT POPUP BOXES
+// ======================================
+
+const popupOutput =
+    document.getElementById("popupOutput");
+
+// Display popup messages
+function showPopupMessage(message) {
+    if (popupOutput) {
+        popupOutput.innerText = message;
     }
+}
 
-    // Alert Box
-    const alertBtn =
-        document.getElementById("alertBtn");
 
-    if (alertBtn) {
-        alertBtn.addEventListener("click", function () {
+// 1. ALERT BOX
 
-            alert("Welcome to BiteVerse! Enjoy your delicious food.");
+const alertBtn =
+    document.getElementById("alertBtn");
+
+if (alertBtn) {
+    alertBtn.addEventListener("click", function () {
+
+        alert(
+            "Welcome to BiteVerse! Enjoy your delicious food."
+        );
+
+        showPopupMessage(
+            "Alert popup displayed successfully!"
+        );
+
+    });
+}
+
+
+// 2. CONFIRM BOX
+
+const confirmBtn =
+    document.getElementById("confirmBtn");
+
+if (confirmBtn) {
+    confirmBtn.addEventListener("click", function () {
+
+        let userChoice = confirm(
+            "Are you sure you want to place your BiteVerse order?"
+        );
+
+        if (userChoice) {
 
             showPopupMessage(
-                "Alert popup displayed successfully!"
-            );
-        });
-    }
-
-    // Confirm Box
-    const confirmBtn =
-        document.getElementById("confirmBtn");
-
-    if (confirmBtn) {
-        confirmBtn.addEventListener("click", function () {
-
-            let userChoice = confirm(
-                "Are you sure you want to place your BiteVerse order?"
+                "Your order has been confirmed!"
             );
 
-            if (userChoice) {
-                showPopupMessage("Your order has been confirmed!");
-            } else {
-                showPopupMessage("Your order confirmation was cancelled.");
-            }
-        });
-    }
+        } else {
 
-    // Prompt Box
-    const promptBtn =
-        document.getElementById("promptBtn");
+            showPopupMessage(
+                "Your order confirmation was cancelled."
+            );
 
-    if (promptBtn) {
-        promptBtn.addEventListener("click", function () {
+        }
 
-            let customer = prompt("Please enter your name:");
+    });
+}
 
-            if (customer === null) {
-                showPopupMessage("You cancelled the name entry.");
-            }
 
-            else if (customer.trim() === "") {
-                showPopupMessage("Please enter a valid name.");
-            }
+// 3. PROMPT BOX
 
-            else {
-                showPopupMessage(
-                    "Welcome to BiteVerse, " + customer.trim() + "!"
-                );
-            }
-        });
-    }
+const promptBtn =
+    document.getElementById("promptBtn");
+
+if (promptBtn) {
+    promptBtn.addEventListener("click", function () {
+
+        let customer = prompt(
+            "Please enter your name:"
+        );
+
+        if (customer === null) {
+
+            showPopupMessage(
+                "You cancelled the name entry."
+            );
+
+        }
+
+        else if (customer.trim() === "") {
+
+            showPopupMessage(
+                "Please enter a valid name."
+            );
+
+        }
+
+        else {
+
+            showPopupMessage(
+                "Welcome to BiteVerse, " + customer.trim() + "!"
+            );
+
+        }
+
+    });
+}
+
 
 // ======================================
 // MODULE 06: FOOD MENU AND SHOPPING CART

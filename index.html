@@ -66,25 +66,54 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 </section>
 
-<!-- Variables and Scope Section -->
+
+<!-- ==========================================
+     MODULE 01: VARIABLES AND SCOPE
+========================================== -->
+
 <section id="variables" class="lab-section">
+
     <div class="section-heading">
         <p>JAVASCRIPT MODULE 01</p>
         <h2>Variables & Scope</h2>
         <span>Explore how JavaScript stores and manages data.</span>
     </div>
 
-    <button id="scopeBtn" class="primary-btn">
-        Explore Variable Scope
-    </button>
-
-    <div id="scopeOutput" class="output-box">
-        Your results will appear here.
+    <div class="button-group">
+        <button id="varBtn" type="button">var Keyword</button>
+        <button id="letBtn" type="button">let Keyword</button>
+        <button id="constBtn" type="button">const Keyword</button>
+        <button id="scopeBtn" type="button">Variable Scope</button>
+        <button id="reassignBtn" type="button">Reassignment</button>
     </div>
+
+    <div class="output-box">
+
+        <h3 id="variableTitle">Select a concept to explore</h3>
+
+        <p id="variableDescription">
+            Click any button above to learn about JavaScript variables.
+        </p>
+
+        <h4><i class="fa-solid fa-code"></i> JavaScript Code</h4>
+
+        <pre><code id="variableCode">Your code will appear here.</code></pre>
+
+        <h4><i class="fa-solid fa-terminal"></i> Output</h4>
+
+        <pre id="variableOutput">Your output will appear here.</pre>
+
+    </div>
+
 </section>
 
-<!-- Functions Section -->
+
+<!-- ==========================================
+     MODULE 02: JAVASCRIPT FUNCTIONS
+========================================== -->
+
 <section id="functions" class="lab-section">
+
     <div class="section-heading">
         <p>JAVASCRIPT MODULE 02</p>
         <h2>JavaScript Functions</h2>
@@ -92,17 +121,53 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     </div>
 
     <div class="button-group">
-        <button id="declarationBtn">Function Declaration</button>
-        <button id="expressionBtn">Function Expression</button>
-        <button id="arrowBtn">Arrow Function</button>
-        <button id="anonymousBtn">Anonymous Function</button>
-        <button id="iifeBtn">IIFE</button>
+
+        <button id="declarationBtn" type="button">
+            Function Declaration
+        </button>
+
+        <button id="expressionBtn" type="button">
+            Function Expression
+        </button>
+
+        <button id="arrowBtn" type="button">
+            Arrow Function
+        </button>
+
+        <button id="anonymousBtn" type="button">
+            Anonymous Function
+        </button>
+
+        <button id="iifeBtn" type="button">
+            IIFE
+        </button>
+
+        <button id="callbackBtn" type="button">
+            Callback Function
+        </button>
+
     </div>
 
-    <div id="functionOutput" class="output-box">
-        Click a button to explore functions.
+    <div class="output-box">
+
+        <h3 id="functionTitle">Select a function concept</h3>
+
+        <p id="functionDescription">
+            Click any button above to understand JavaScript functions.
+        </p>
+
+        <h4><i class="fa-solid fa-code"></i> JavaScript Code</h4>
+
+        <pre><code id="functionCode">Your code will appear here.</code></pre>
+
+        <h4><i class="fa-solid fa-terminal"></i> Output</h4>
+
+        <pre id="functionOutput">Your output will appear here.</pre>
+
     </div>
+
 </section>
+
 
 <section id="events" class="lab-section">
 
@@ -156,8 +221,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 </section>
 
-<!-- MODULE 04: JAVASCRIPT EVENT TRIGGERS -->
-
 <section id="triggers" class="lab-section">
 
     <div class="section-heading">
@@ -166,50 +229,89 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         <span>Explore different ways to trigger JavaScript events.</span>
     </div>
 
+    <!-- 1. Inline Event -->
     <div class="event-card">
         <h3>1. Inline Event Handling</h3>
         <p>Call a JavaScript function directly from HTML.</p>
-        <button onclick="inlineMessage()">Inline Click</button>
+        <button onclick="inlineMessage()" type="button">
+            Inline Click
+        </button>
     </div>
 
+    <!-- 2. Onclick Property -->
     <div class="event-card">
         <h3>2. Onclick Property</h3>
         <p>Handle a click using the onclick property.</p>
-        <button id="onclickBtn">Onclick Property</button>
+        <button id="onclickBtn" type="button">
+            Onclick Property
+        </button>
     </div>
 
+    <!-- 3. Add Event Listener -->
     <div class="event-card">
         <h3>3. Add Event Listener</h3>
         <p>Attach an event listener to a button.</p>
-        <button id="listenerBtn">Add Event Listener</button>
+        <button id="listenerBtn" type="button">
+            Add Event Listener
+        </button>
     </div>
 
+    <!-- 4. Remove Event Listener -->
     <div class="event-card">
         <h3>4. Remove Event Listener</h3>
-        <p>Remove an event listener from a button.</p>
-        <button id="removeBtn">Remove Listener</button>
+        <p>Test a listener and then remove it.</p>
+        <button id="removeTargetBtn" type="button">
+            Test Listener
+        </button>
+
+        <button id="removeBtn" type="button">
+            Remove Listener
+        </button>
     </div>
 
+    <!-- 5. Programmatic Click -->
     <div class="event-card">
         <h3>5. Programmatic Click</h3>
         <p>Trigger another button automatically using JavaScript.</p>
-        <button id="programBtn">Trigger Another Button</button>
-        <button id="targetBtn">Target Button</button>
+
+        <button id="programBtn" type="button">
+            Trigger Another Button
+        </button>
+
+        <button id="targetBtn" type="button">
+            Target Button
+        </button>
     </div>
 
+    <!-- 6. dispatchEvent -->
     <div class="event-card">
-        <h3>6. Custom Event</h3>
-        <p>Create and trigger your own custom event.</p>
-        <button id="customBtn">Trigger Custom Event</button>
+        <h3>6. Dispatch Event</h3>
+        <p>Manually trigger an event using dispatchEvent().</p>
+        <button id="dispatchBtn" type="button">
+            Dispatch Event
+        </button>
     </div>
 
-    <div id="triggerOutput" class="output-box">
+    <!-- 7. Custom Event -->
+    <div class="event-card">
+        <h3>7. Custom Event</h3>
+        <p>Create and trigger your own custom event.</p>
+        <button id="customBtn" type="button">
+            Trigger Custom Event
+        </button>
+    </div>
+
+    <!-- Event Output -->
+    <div id="triggerOutput" class="output-box" aria-live="polite">
         Trigger results will appear here.
     </div>
 
 </section>
 
+
+<!-- ====================================== -->
 <!-- MODULE 05: JAVASCRIPT POPUP BOXES -->
+<!-- ====================================== -->
 
 <section id="popups" class="lab-section">
 
@@ -219,31 +321,39 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         <span>Interact with users using JavaScript popup methods.</span>
     </div>
 
+    <!-- 1. Alert Box -->
     <div class="event-card">
         <h3>1. Alert Box</h3>
         <p>Display a welcome message to the customer.</p>
-        <button id="alertBtn">Show Alert</button>
+        <button id="alertBtn" type="button">
+            Show Alert
+        </button>
     </div>
 
+    <!-- 2. Confirm Box -->
     <div class="event-card">
         <h3>2. Confirm Box</h3>
         <p>Confirm whether the customer wants to place an order.</p>
-        <button id="confirmBtn">Confirm Order</button>
+        <button id="confirmBtn" type="button">
+            Confirm Order
+        </button>
     </div>
 
+    <!-- 3. Prompt Box -->
     <div class="event-card">
         <h3>3. Prompt Box</h3>
         <p>Enter your name to receive a personalized greeting.</p>
-        <button id="promptBtn">Enter Your Name</button>
+        <button id="promptBtn" type="button">
+            Enter Your Name
+        </button>
     </div>
 
-    <div id="popupOutput" class="output-box">
+    <!-- Popup Output -->
+    <div id="popupOutput" class="output-box" aria-live="polite">
         Popup results will appear here.
     </div>
 
 </section>
-
-
 <!-- ================================= -->
 <!-- MODULE 06: FOOD MENU -->
 <!-- ================================= -->
