@@ -1,363 +1,449 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    
-    // ==========================================
-    // MODULE 01: VARIABLES AND SCOPE
-    // ==========================================
 
-    const variableExamples = {
 
-        var: {
-            title: "var Keyword",
-            description: "var allows declaration, reassignment and redeclaration within the same function scope.",
-            code: `var food = "Dosa";
+// ==========================================
+// MODULE 01: VARIABLES AND SCOPE
+// ==========================================
 
-var food = "Biryani";
+const variableExamples = {
 
-console.log(food);`,
-            output: "Biryani"
-        },
+    var: {
+        title: "var Keyword - Food Bill",
+        description: "var allows redeclaration and reassignment. Here we calculate a food bill.",
+        code: `var foodPrice = 100;
+var foodPrice = 150;
+var quantity = 2;
 
-        let: {
-            title: "let Keyword",
-            description: "let allows reassignment but does not allow redeclaration in the same scope.",
-            code: `let price = 60;
+var total = foodPrice * quantity;
 
-price = 150;
+console.log("Food Price: ₹" + foodPrice);
+console.log("Quantity: " + quantity);
+console.log("Total Bill: ₹" + total);`,
+        run: function () {
+            var foodPrice = 100;
+            var foodPrice = 150;
+            var quantity = 2;
+            var total = foodPrice * quantity;
 
-console.log(price);`,
-            output: "150"
-        },
+            return `Food Price: ₹${foodPrice}
+Quantity: ${quantity}
+Total Bill: ₹${total}`;
+        }
+    },
 
-        const: {
-            title: "const Keyword",
-            description: "const declares a variable that cannot be reassigned after initialization.",
-            code: `const canteenName = "BiteVerse";
+    let: {
+        title: "let Keyword - Updated Food Price",
+        description: "let allows us to change a variable value. This example updates a food price.",
+        code: `let price = 80;
 
-console.log(canteenName);`,
-            output: "BiteVerse"
-        },
+console.log("Old Price: ₹" + price);
 
-        scope: {
-            title: "Variable Scope",
-            description: "JavaScript has global, function, block and lexical scope. Scope determines where variables can be accessed.",
-            code: `let canteen = "BiteVerse";
+price = 120;
 
-function showFood() {
+console.log("Updated Price: ₹" + price);`,
+        run: function () {
+            let price = 80;
+            let oldPrice = price;
+            price = 120;
 
-    let food = "Chicken Biryani";
+            return `Old Price: ₹${oldPrice}
+Updated Price: ₹${price}
+Price Difference: ₹${price - oldPrice}`;
+        }
+    },
+
+    const: {
+        title: "const Keyword - GST Rate",
+        description: "const stores a value that cannot be reassigned. Here it stores the GST rate.",
+        code: `const GST_RATE = 5;
+const billAmount = 200;
+
+const gst = billAmount * GST_RATE / 100;
+
+console.log("GST Rate: " + GST_RATE + "%");
+console.log("GST Amount: ₹" + gst);`,
+        run: function () {
+            const GST_RATE = 5;
+            const billAmount = 200;
+            const gst = billAmount * GST_RATE / 100;
+
+            return `Bill Amount: ₹${billAmount}
+GST Rate: ${GST_RATE}%
+GST Amount: ₹${gst}
+Final Amount: ₹${billAmount + gst}`;
+        }
+    },
+
+    scope: {
+        title: "Variable Scope - Order Calculation",
+        description: "Variables declared in different scopes are accessible in different areas of a program.",
+        code: `let canteen = "BiteVerse";
+
+function calculateOrder() {
+    let price = 150;
 
     if (true) {
-        let price = 150;
-        console.log(price);
+        let quantity = 2;
+        console.log("Quantity: " + quantity);
+        console.log("Item Total: ₹" + price * quantity);
     }
 
-    console.log(food);
+    console.log("Food Price: ₹" + price);
 }
 
-showFood();
-
+calculateOrder();
 console.log(canteen);`,
-            output: `150
-Chicken Biryani
-BiteVerse`
-        },
+        run: function () {
+            let canteen = "BiteVerse";
 
-        reassign: {
-            title: "Variable Reassignment",
-            description: "Reassignment means changing the value of an already declared variable.",
-            code: `let quantity = 2;
+            function calculateOrder() {
+                let price = 150;
 
-console.log(quantity);
+                if (true) {
+                    let quantity = 2;
+                    return `Quantity: ${quantity}
+Item Total: ₹${price * quantity}
+Food Price: ₹${price}`;
+                }
+            }
 
-quantity = 5;
-
-console.log(quantity);`,
-            output: `2
-5`
+            return `Canteen: ${canteen}
+${calculateOrder()}`;
         }
-    };
+    },
 
+    reassign: {
+        title: "Variable Reassignment - Quantity Update",
+        description: "Reassignment changes the existing value of a variable and updates the calculation.",
+        code: `let price = 50;
+let quantity = 2;
 
-    function showVariable(type) {
+console.log("Initial Total: ₹" + price * quantity);
 
-        const example = variableExamples[type];
+quantity = 4;
 
-        if (!example) return;
+console.log("Updated Total: ₹" + price * quantity);`,
+        run: function () {
+            let price = 50;
+            let quantity = 2;
 
-        document.getElementById("variableTitle").textContent = example.title;
+            let oldTotal = price * quantity;
 
-        document.getElementById("variableDescription").textContent = example.description;
+            quantity = 4;
 
-        document.getElementById("variableCode").textContent = example.code;
+            let newTotal = price * quantity;
 
-        document.getElementById("variableOutput").textContent = example.output;
+            return `Price per Item: ₹${price}
+Old Quantity: 2
+Old Total: ₹${oldTotal}
+Updated Quantity: ${quantity}
+Updated Total: ₹${newTotal}`;
+        }
     }
+};
 
+function showVariable(type) {
+    const example = variableExamples[type];
 
-    // Module 01 button events
-
-    document.getElementById("varBtn").addEventListener("click", function () {
-        showVariable("var");
-    });
-
-    document.getElementById("letBtn").addEventListener("click", function () {
-        showVariable("let");
-    });
-
-    document.getElementById("constBtn").addEventListener("click", function () {
-        showVariable("const");
-    });
-
-    document.getElementById("scopeBtn").addEventListener("click", function () {
-        showVariable("scope");
-    });
-
-    document.getElementById("reassignBtn").addEventListener("click", function () {
-        showVariable("reassign");
-    });
-
-
-    // ==========================================
-    // MODULE 02: JAVASCRIPT FUNCTIONS
-    // ==========================================
-
-    const functionExamples = {
-
-        declaration: {
-            title: "Function Declaration",
-            description: "A named function created using the function keyword.",
-            code: `function welcomeMessage() {
-
-    return "Welcome to BiteVerse!";
-
+    document.getElementById("variableTitle").textContent = example.title;
+    document.getElementById("variableDescription").textContent = example.description;
+    document.getElementById("variableCode").textContent = example.code;
+    document.getElementById("variableOutput").textContent = example.run();
 }
 
-console.log(welcomeMessage());`,
-            output: "Welcome to BiteVerse!"
-        },
+document.getElementById("varBtn").addEventListener("click", () => showVariable("var"));
+document.getElementById("letBtn").addEventListener("click", () => showVariable("let"));
+document.getElementById("constBtn").addEventListener("click", () => showVariable("const"));
+document.getElementById("scopeBtn").addEventListener("click", () => showVariable("scope"));
+document.getElementById("reassignBtn").addEventListener("click", () => showVariable("reassign"));
 
-        expression: {
-            title: "Function Expression",
-            description: "A function stored inside a variable. It can accept parameters and return a result.",
-            code: `const calculateBill = function(price, quantity) {
 
+// ==========================================
+// MODULE 02: JAVASCRIPT FUNCTIONS
+// ==========================================
+
+const functionExamples = {
+
+    declaration: {
+        title: "Function Declaration - Calculate Food Bill",
+        description: "A function declaration creates a reusable named function.",
+        code: `function calculateBill(price, quantity) {
     return price * quantity;
-
-};
-
-console.log(calculateBill(80, 2));`,
-            output: "160"
-        },
-
-        arrow: {
-            title: "Arrow Function",
-            description: "An arrow function uses a shorter syntax. This example calculates 5% GST.",
-            code: `const calculateGST = (amount) => {
-
-    return amount * 0.05;
-
-};
-
-console.log(calculateGST(200));`,
-            output: "10"
-        },
-
-        anonymous: {
-            title: "Anonymous Function",
-            description: "An anonymous function has no function name. Here it is used as a callback in setTimeout.",
-            code: `setTimeout(function() {
-
-    console.log("Your order is being prepared!");
-
-}, 2000);`,
-            output: "Your order is being prepared! (after 2 seconds)"
-        },
-
-        iife: {
-            title: "IIFE",
-            description: "IIFE means Immediately Invoked Function Expression. It runs immediately after creation.",
-            code: `(function() {
-
-    console.log("Welcome to BiteVerse!");
-
-    console.log("Our food menu is ready!");
-
-})();`,
-            output: `Welcome to BiteVerse!
-Our food menu is ready!`
-        },
-
-        callback: {
-            title: "Callback Function",
-            description: "A callback is a function passed as an argument to another function.",
-            code: `function greet(name, callback) {
-
-    callback(name);
-
 }
 
-greet("Student", function(name) {
+let total = calculateBill(120, 3);
 
-    console.log("Welcome " + name);
+console.log("Total Bill: ₹" + total);`,
+        run: function () {
+            function calculateBill(price, quantity) {
+                return price * quantity;
+            }
 
+            let total = calculateBill(120, 3);
+
+            return `Food Price: ₹120
+Quantity: 3
+Total Bill: ₹${total}`;
+        }
+    },
+
+    expression: {
+        title: "Function Expression - Discount Calculation",
+        description: "A function expression stores a function inside a variable. Here it calculates a 10% discount.",
+        code: `const calculateDiscount = function(amount) {
+    return amount * 0.10;
+};
+
+let bill = 500;
+let discount = calculateDiscount(bill);
+
+console.log("Original Bill: ₹" + bill);
+console.log("Discount: ₹" + discount);
+console.log("Final Bill: ₹" + (bill - discount));`,
+        run: function () {
+            const calculateDiscount = function (amount) {
+                return amount * 0.10;
+            };
+
+            let bill = 500;
+            let discount = calculateDiscount(bill);
+
+            return `Original Bill: ₹${bill}
+Discount Rate: 10%
+Discount Amount: ₹${discount}
+Final Bill: ₹${bill - discount}`;
+        }
+    },
+
+    arrow: {
+        title: "Arrow Function - GST Calculation",
+        description: "An arrow function uses the => symbol. Here it calculates 5% GST and the final bill.",
+        code: `const calculateGST = (amount) => {
+    return amount * 0.05;
+};
+
+let billAmount = 200;
+let gst = calculateGST(billAmount);
+let finalAmount = billAmount + gst;
+
+console.log("Bill Amount: ₹" + billAmount);
+console.log("GST: ₹" + gst);
+console.log("Final Amount: ₹" + finalAmount);`,
+        run: function () {
+            const calculateGST = (amount) => amount * 0.05;
+
+            let billAmount = 200;
+            let gst = calculateGST(billAmount);
+            let finalAmount = billAmount + gst;
+
+            return `Bill Amount: ₹${billAmount}
+GST Rate: 5%
+GST Amount: ₹${gst}
+Final Amount: ₹${finalAmount}`;
+        }
+    },
+
+    anonymous: {
+        title: "Anonymous Function - Order Preparation",
+        description: "An anonymous function has no name. Here it runs after a short delay.",
+        code: `setTimeout(function() {
+    let order = "Chicken Biryani";
+    console.log(order + " is being prepared!");
+}, 1500);`,
+        run: function () {
+            setTimeout(function () {
+                document.getElementById("functionOutput").textContent =
+                    "Chicken Biryani is being prepared!\nOrder status: Preparing";
+            }, 1500);
+
+            return "Your order status will appear after 1.5 seconds...";
+        }
+    },
+
+    iife: {
+        title: "IIFE - Immediate Bill Calculation",
+        description: "IIFE means Immediately Invoked Function Expression. It executes immediately after creation.",
+        code: `(function() {
+    let price = 300;
+    let quantity = 2;
+    let total = price * quantity;
+
+    console.log("Order Total: ₹" + total);
+})();`,
+        run: function () {
+            let result;
+
+            (function () {
+                let price = 300;
+                let quantity = 2;
+                let total = price * quantity;
+
+                result = `Food Price: ₹${price}
+Quantity: ${quantity}
+Order Total: ₹${total}`;
+            })();
+
+            return result;
+        }
+    },
+
+    callback: {
+        title: "Callback Function - Order Processing",
+        description: "A callback is a function passed as an argument to another function.",
+        code: `function processOrder(food, callback) {
+    let message = food + " order confirmed!";
+    callback(message);
+}
+
+processOrder("Veg Fried Rice", function(result) {
+    console.log(result);
 });`,
-            output: "Welcome Student"
-        }
-    };
+        run: function () {
+            let result = "";
 
+            function processOrder(food, callback) {
+                let message = food + " order confirmed!";
+                callback(message);
+            }
 
-    function showFunction(type) {
+            processOrder("Veg Fried Rice", function (message) {
+                result = message;
+            });
 
-        const example = functionExamples[type];
-
-        if (!example) return;
-
-        document.getElementById("functionTitle").textContent = example.title;
-
-        document.getElementById("functionDescription").textContent = example.description;
-
-        document.getElementById("functionCode").textContent = example.code;
-
-        document.getElementById("functionOutput").textContent = example.output;
-    }
-
-
-    // Module 02 button events
-
-    document.getElementById("declarationBtn").addEventListener("click", function () {
-        showFunction("declaration");
-    });
-
-    document.getElementById("expressionBtn").addEventListener("click", function () {
-        showFunction("expression");
-    });
-
-    document.getElementById("arrowBtn").addEventListener("click", function () {
-        showFunction("arrow");
-    });
-
-    document.getElementById("anonymousBtn").addEventListener("click", function () {
-        showFunction("anonymous");
-    });
-
-    document.getElementById("iifeBtn").addEventListener("click", function () {
-        showFunction("iife");
-    });
-
-    document.getElementById("callbackBtn").addEventListener("click", function () {
-        showFunction("callback");
-    });
-
-
-    console.log("BiteVerse Module 01 and Module 02 loaded successfully!");
-
-
-    // MODULE 03: JAVASCRIPT EVENTS
-
-    const mouseButton =
-        document.getElementById("mouseTestBtn");
-
-    const eventInput =
-        document.getElementById("eventInput");
-
-    const eventOutput =
-        document.getElementById("eventOutput");
-
-    const eventForm =
-        document.getElementById("eventForm");
-
-    function showEventMessage(message) {
-        if (eventOutput) {
-            eventOutput.innerText = message;
+            return `Order Processing Result:
+${result}
+Status: Successful`;
         }
     }
+};
 
-    // Mouse Events
-    if (mouseButton) {
+function showFunction(type) {
+    const example = functionExamples[type];
 
-        mouseButton.addEventListener("click", function () {
-            showEventMessage("Mouse Click Event: Button clicked!");
-        });
+    document.getElementById("functionTitle").textContent = example.title;
+    document.getElementById("functionDescription").textContent = example.description;
+    document.getElementById("functionCode").textContent = example.code;
+    document.getElementById("functionOutput").textContent = example.run();
+}
 
-        mouseButton.addEventListener("dblclick", function () {
-            showEventMessage("Double Click Event: Button double-clicked!");
-        });
+document.getElementById("declarationBtn").addEventListener("click", () => showFunction("declaration"));
+document.getElementById("expressionBtn").addEventListener("click", () => showFunction("expression"));
+document.getElementById("arrowBtn").addEventListener("click", () => showFunction("arrow"));
+document.getElementById("anonymousBtn").addEventListener("click", () => showFunction("anonymous"));
+document.getElementById("iifeBtn").addEventListener("click", () => showFunction("iife"));
+document.getElementById("callbackBtn").addEventListener("click", () => showFunction("callback"));
 
-        mouseButton.addEventListener("mouseover", function () {
-            showEventMessage("Mouse Over Event: Mouse entered the button!");
-        });
 
-        mouseButton.addEventListener("mouseout", function () {
-            showEventMessage("Mouse Out Event: Mouse left the button!");
-        });
+// ==========================================
+// MODULE 03: JAVASCRIPT EVENTS
+// ==========================================
 
-        mouseButton.addEventListener("mousedown", function () {
-            showEventMessage("Mouse Down Event: Mouse button pressed!");
-        });
+const mouseButton = document.getElementById("mouseTestBtn");
+const eventInput = document.getElementById("eventInput");
+const eventForm = document.getElementById("eventForm");
+const eventOutput = document.getElementById("eventOutput");
 
-        mouseButton.addEventListener("mouseup", function () {
-            showEventMessage("Mouse Up Event: Mouse button released!");
-        });
+function showEventMessage(message) {
+    eventOutput.textContent = message;
+}
 
-        mouseButton.addEventListener("mousemove", function () {
-            console.log("Mouse Move Event: Mouse is moving!");
-        });
+// Mouse Events
+
+mouseButton.addEventListener("click", function () {
+    let price = 100;
+    let quantity = 2;
+    let total = price * quantity;
+
+    showEventMessage(`Mouse Click Event Detected!
+Food Price: ₹${price}
+Quantity: ${quantity}
+Calculated Total: ₹${total}`);
+});
+
+mouseButton.addEventListener("dblclick", function () {
+    showEventMessage("Double Click Event Detected!\nYou double-clicked the test button.");
+});
+
+mouseButton.addEventListener("mouseover", function () {
+    showEventMessage("Mouse Over Event!\nThe pointer entered the button.");
+});
+
+mouseButton.addEventListener("mouseout", function () {
+    showEventMessage("Mouse Out Event!\nThe pointer left the button.");
+});
+
+mouseButton.addEventListener("mousedown", function () {
+    showEventMessage("Mouse Down Event!\nThe mouse button is pressed.");
+});
+
+mouseButton.addEventListener("mouseup", function () {
+    showEventMessage("Mouse Up Event!\nThe mouse button was released.");
+});
+
+
+// Keyboard and Input Events
+
+eventInput.addEventListener("keydown", function (event) {
+    showEventMessage(`Key Down Event
+Key Pressed: ${event.key}
+Key Code: ${event.code}`);
+});
+
+eventInput.addEventListener("keyup", function (event) {
+    showEventMessage(`Key Up Event
+Released Key: ${event.key}
+Current Text: ${eventInput.value}`);
+});
+
+eventInput.addEventListener("input", function () {
+    let text = eventInput.value;
+
+    showEventMessage(`Input Event Detected!
+You entered: ${text}
+Number of Characters: ${text.length}`);
+});
+
+eventInput.addEventListener("change", function () {
+    showEventMessage(`Change Event!
+Final Entered Value: ${eventInput.value}`);
+});
+
+eventInput.addEventListener("focus", function () {
+    showEventMessage("Focus Event!\nYou selected the input field.");
+});
+
+eventInput.addEventListener("blur", function () {
+    showEventMessage(`Blur Event!
+You left the input field.
+Entered Text: ${eventInput.value}`);
+});
+
+
+// Form Submit Event
+
+eventForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const customerName = document.getElementById("customerName").value.trim();
+
+    if (customerName === "") {
+        showEventMessage("Please enter your name before submitting.");
+        return;
     }
 
-    // Keyboard and Input Events
-    if (eventInput) {
+    let orderAmount = 200;
+    let gst = orderAmount * 0.05;
+    let total = orderAmount + gst;
 
-        eventInput.addEventListener("keydown", function (event) {
-            showEventMessage("Key Down: " + event.key);
-        });
+    showEventMessage(`Form Submitted Successfully!
+Customer Name: ${customerName}
+Order Amount: ₹${orderAmount}
+GST (5%): ₹${gst}
+Final Amount: ₹${total}`);
+});
 
-        eventInput.addEventListener("keyup", function (event) {
-            showEventMessage("Key Up: " + event.key);
-        });
-
-        eventInput.addEventListener("input", function () {
-            showEventMessage(
-                "You are typing: " + eventInput.value
-            );
-        });
-
-        eventInput.addEventListener("change", function () {
-            showEventMessage(
-                "Final entered value: " + eventInput.value
-            );
-        });
-
-        eventInput.addEventListener("focus", function () {
-            showEventMessage("Input field is focused!");
-        });
-
-        eventInput.addEventListener("blur", function () {
-            showEventMessage("Input field lost focus!");
-        });
-    }
-
-    // Form Submit Event
-    if (eventForm) {
-
-        eventForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            const customerName =
-                document.getElementById("customerName");
-
-            const name = customerName
-                ? customerName.value.trim()
-                : "";
-
-            showEventMessage(
-                name
-                    ? "Thank you, " + name + "! Form submitted successfully."
-                    : "Form submitted successfully!"
-            );
-        });
-    }
+console.log("Modules 01, 02 and 03 are working!");
 
 // ======================================
 // MODULE 04: EVENT TRIGGERS
