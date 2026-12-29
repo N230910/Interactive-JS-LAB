@@ -10,6 +10,17 @@
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="style.css">
+<link
+    href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+    rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@nicesapien0/typewriter.js/typewriter.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
 <script src="script.js" defer></script>
 </head>
 <body>
@@ -42,11 +53,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     </nav>
 </header>
 <!-- HOME / HERO SECTION -->
-<section id="home" class="hero">
+<section id="home" class="hero" data-aos="fade-up">
 
     <div class="hero-content">
 
-        <p class="hero-tag">A Universe of Delicious Bites.</p>
+        <div class="typewriter-effect">
+    <div id="typewriter-text" class="text"></div>
+</div>
+<div id="particles-js"></div>
 
         <h1>
             Good Food.<br>
@@ -71,8 +85,27 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
      MODULE 01: VARIABLES AND SCOPE
 ========================================== -->
 
-<section id="variables" class="lab-section">
+<section id="variables" class="lab-section" data-aos="fade-up">
+    <!-- BITEVERSE STATISTICS -->
+<div class="stats-container">
 
+    <div class="stats-card">
+        <h3 id="food-count">0</h3>
+        <p>Food Items</p>
+    </div>
+
+    <div class="stats-card">
+        <h3 id="category-count">0</h3>
+        <p>Menu Categories</p>
+    </div>
+
+    <div class="stats-card">
+        <h3 id="module-count">0</h3>
+        <p>JavaScript Learning Modules</p>
+    </div>
+
+</div>
+<div id="food-lottie"></div>
     <div class="section-heading">
         <p>JAVASCRIPT MODULE 01</p>
         <h2>Variables & Scope</h2>
@@ -116,7 +149,7 @@ Click a button to see the result.
      MODULE 02: JAVASCRIPT FUNCTIONS
 ========================================== -->
 
-<section id="functions" class="lab-section">
+<section id="functions" class="lab-section" data-aos="fade-up">
 
     <div class="section-heading">
         <p>JAVASCRIPT MODULE 02</p>
@@ -176,7 +209,7 @@ Click a function to execute it.
 </section>
 
 
-<section id="events" class="lab-section">
+<section id="events" class="lab-section" data-aos="fade-up">
 
     <div class="section-heading">
         <p>JAVASCRIPT MODULE 03</p>
@@ -365,7 +398,7 @@ Click a function to execute it.
 <!-- MODULE 06: FOOD MENU -->
 <!-- ================================= -->
 
-<section id="menu" class="lab-section">
+<section id="menu" class="lab-section" data-aos="fade-up">
 
     <div class="section-heading">
         <p>JAVASCRIPT MODULE 06</p>
@@ -396,7 +429,7 @@ Click a function to execute it.
 </section>
 
 
-<section id="cart" class="lab-section">
+<section id="cart" class="lab-section" data-aos="fade-up">
 
     <div class="section-heading">
         <p>YOUR ORDER</p>
@@ -471,5 +504,18 @@ Click a function to execute it.
 <button id="backToTop" class="back-to-top" title="Back to top">
     ↑
 </button>
+<script>
+    window.addEventListener("load", function () {
+        if (typeof typewriter === "function") {
+            typewriterConfig = [
+                "Welcome to BiteVerse! Your Campus Food Universe! Fresh Food, Happy Campus!",
+                true
+            ];
+            typewriter();
+        } else {
+            console.error("Typewriter library not loaded!");
+        }
+    });
+</script>
 </body>
 </html>

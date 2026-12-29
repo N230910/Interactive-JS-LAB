@@ -869,7 +869,58 @@ const bvProducts = [
     }
 
 ];
+// ==========================================
+// LIBRARY 09: COUNTUP.JS
+// ==========================================
 
+const foodCount = bvProducts.length;
+
+const categoryCount = new Set(
+    bvProducts.map(product => product.category)
+).size;
+
+const learningModuleCount = 6;
+
+function startBiteVerseCounters() {
+
+    const counters = [
+        { id: "food-count", value: foodCount },
+        { id: "category-count", value: categoryCount },
+        { id: "module-count", value: learningModuleCount }
+    ];
+
+    counters.forEach(function (item) {
+
+        const counterElement = document.getElementById(item.id);
+
+        if (!counterElement) return;
+
+        if (window.countUp && window.countUp.CountUp) {
+
+            const counter = new window.countUp.CountUp(
+                item.id,
+                item.value,
+                {
+                    duration: 3,
+                    useGrouping: false
+                }
+            );
+
+            if (!counter.error) {
+                counter.start();
+            } else {
+                counterElement.textContent = item.value;
+            }
+
+        } else {
+            counterElement.textContent = item.value;
+            console.error("CountUp.js library not loaded.");
+        }
+
+    });
+}
+
+startBiteVerseCounters();
 
     // Get HTML Elements
     const bvFoodContainer =
@@ -952,6 +1003,28 @@ const bvProducts = [
             `;
 
             bvFoodContainer.appendChild(card);
+            // ==========================================
+// LIBRARY 06: SCROLLREVEAL.JS
+// ==========================================
+
+if (typeof ScrollReveal !== "undefined") {
+    ScrollReveal().reveal(card, {
+        origin: "bottom",
+        distance: "40px",
+        duration: 900,
+        delay: 100,
+        opacity: 0,
+        reset: false
+    });
+}
+            if (typeof VanillaTilt !== "undefined") {
+    VanillaTilt.init(card, {
+        max: 10,
+        speed: 400,
+        glare: true,
+        "max-glare": 0.2
+    });
+}
         });
     }
 
@@ -1280,5 +1353,132 @@ const bvProducts = [
     }
 
     console.log("BiteVerse JavaScript loaded successfully!");
+    // ==========================================
+// LIBRARY 02: PARTICLES.JS
+// ==========================================
 
+if (document.getElementById("particles-js") && typeof particlesJS === "function") {
+
+    particlesJS("particles-js", {
+        particles: {
+            number: {
+                value: 45,
+                density: {
+                    enable: true,
+                    value_area: 800
+                }
+            },
+            color: {
+                value: "#E9B96E"
+            },
+            shape: {
+                type: "circle"
+            },
+            opacity: {
+                value: 0.6
+            },
+            size: {
+                value: 3,
+                random: true
+            },
+            line_linked: {
+                enable: true,
+                distance: 150,
+                color: "#E9B96E",
+                opacity: 0.3,
+                width: 1
+            },
+            move: {
+                enable: true,
+                speed: 2
+            }
+        },
+        interactivity: {
+            events: {
+                onhover: {
+                    enable: true,
+                    mode: "grab"
+                },
+                onclick: {
+                    enable: true,
+                    mode: "push"
+                }
+            }
+        },
+        retina_detect: true
+    });
+
+}
+// ==========================================
+// LIBRARY 04: GSAP
+// ==========================================
+
+if (typeof gsap !== "undefined") {
+
+    gsap.from(".hero-content h1", {
+        opacity: 0,
+        y: 50,
+        duration: 1.2,
+        ease: "power3.out"
+    });
+
+    gsap.from(".hero-description", {
+        opacity: 0,
+        y: 25,
+        duration: 1,
+        delay: 0.4
+    });
+
+    gsap.from(".primary-btn", {
+        opacity: 0,
+        y: 20,
+        duration: 1,
+        delay: 0.7
+    });
+
+}
+if (typeof AOS !== "undefined") {
+    AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100
+    });
+}
+// LIBRARY 05: AOS
+
+if (typeof AOS !== "undefined") {
+    AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100
+    });
+}
+// ==========================================
+// LIBRARY 07: LOTTIE WEB
+// ==========================================
+
+if (typeof lottie !== "undefined") {
+
+    lottie.loadAnimation({
+        container: document.getElementById("food-lottie"),
+        renderer: "svg",
+        loop: true,
+        autoplay: true,
+        path: "animations/food-animation.json"
+    });
+
+}
+if (typeof anime !== "undefined") {
+
+    const { animate } = anime;
+
+    animate(".module-card", {
+        scale: [0.95, 1],
+        opacity: [0, 1],
+        duration: 1200,
+        delay: 150,
+        ease: "out(3)"
+    });
+
+}
 });
